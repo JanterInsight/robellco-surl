@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
-  <rect width="180" height="180" fill="#FF2D6F"/>
-  <rect x="27" y="35" width="126" height="110" fill="none" stroke="#1A1A1A" stroke-width="6"/>
-  <rect x="45" y="35" width="90" height="18" fill="none" stroke="#1A1A1A" stroke-width="6"/>
-  <line x1="90" y1="53" x2="90" y2="65" stroke="#1A1A1A" stroke-width="6"/>
-  <text x="90" y="160" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#1A1A1A" text-anchor="middle">R</text>
-</svg>
