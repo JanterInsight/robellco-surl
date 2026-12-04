@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robellco SURL — Productos de belleza y cuidado capilar en Holguín</title>
+    <meta
+      name="description"
+      content="Tintes, keratina, shampoo, desodorantes, peróxido en crema y más. Producción y distribución propia, entrega a domicilio en todo el municipio de Holguín. Escríbenos por WhatsApp."
+    />
+    <meta name="theme-color" content="#ff2d6f" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <!-- Fase 4: Open Graph, JSON-LD LocalBusiness y favicon -->
+    <!-- TODO(alpha): Google Analytics -->
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="brand" href="#inicio" aria-label="Robellco SURL — Inicio">
+          <span class="brand__mark" aria-hidden="true">R</span>
+          <span>
+            <span class="brand__name">Robellco</span>
+            <span class="brand__tagline">Belleza y cuidado capilar</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Navegación principal">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="#inicio" aria-current="page">Inicio</a></li>
+            <li><a class="nav__link" href="#servicios">Servicios</a></li>
+            <li><a class="nav__link" href="#galeria">Galería</a></li>
+            <li><a class="nav__link" href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <a
+          class="btn header__cta"
+          href="https://wa.me/5354800850"
+          target="_blank"
+          rel="noopener"
+          data-whatsapp="header"
+        >
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.79-.78.95-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.41.06-.63.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.09 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.52.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.47-.28Z"
+            />
+          </svg>
+          Escríbenos
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-movil"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Panel del menú móvil: visible sólo < 640px -->
+      <div class="menu-panel" id="menu-movil" data-open="false">
+        <nav aria-label="Navegación móvil">
+          <ul class="menu-panel__list">
+            <li><a class="menu-panel__link" href="#inicio">Inicio</a></li>
+            <li><a class="menu-panel__link" href="#servicios">Servicios</a></li>
+            <li><a class="menu-panel__link" href="#galeria">Galería</a></li>
+            <li><a class="menu-panel__link" href="#nosotros">Nosotros</a></li>
+            <li><a class="menu-panel__link" href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        <div class="menu-panel__cta">
+          <a
+            class="btn"
+            href="https://wa.me/5354800850"
+            target="_blank"
+            rel="noopener"
+            style="width: 100%"
+            data-whatsapp="menu-movil"
+          >
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.79-.78.95-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.41.06-.63.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.09 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.52.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.47-.28Z"
+              />
+            </svg>
+            Escríbenos por WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- ==================== HERO ==================== -->
+      <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <h1 class="hero__title" id="hero-titulo">
+              Productos de belleza y cuidado capilar en Holguín
+            </h1>
+            <p class="hero__lede">
+              Tintes, keratina, shampoo, desodorantes, peróxido en crema y más.
+              Entrega a domicilio en todo el municipio.
+            </p>
+            <div class="hero__actions">
+              <a
+                class="btn btn--whatsapp"
+                href="https://wa.me/5354800850"
+                target="_blank"
+                rel="noopener"
+                data-whatsapp="hero"
+              >
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.79-.78.95-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.41.06-.63.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.09 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.52.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.47-.28Z"
+                  />
+                </svg>
+                Escríbenos por WhatsApp
+              </a>
+              <a class="btn btn--ghost" href="#servicios">Ver productos</a>
+            </div>
+            <p class="hero__note">
+              MIPYME registrada en MEP · Producción y distribución propia · Servicio
+              a domicilio en todo el municipio de Holguín.
+            </p>
+          </div>
+
+          <div class="hero__image-wrap">
+            <figure class="hero__figure">
+              <img
+                src="./assets/images/hero-placeholder.svg"
+                alt="Ilustración de frascos de shampoo, tinte, keratina y peróxido en crema de Robellco SURL"
+                width="1200"
+                height="900"
+                loading="eager"
+                decoding="async"
+              />
+              <!-- TODO(alpha): reemplazar por foto real de productos del negocio -->
+              <figcaption class="hero__figure-caption">
+                Producción y distribución propia
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SERVICIOS ==================== -->
+      <!-- Fase 2: grilla de productos con iconos SVG -->
+      <section class="section" id="servicios" aria-labelledby="servicios-titulo">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="servicios-titulo">Nuestros productos</h2>
+          </div>
+          <!-- TODO(fase-2): services__grid -->
+        </div>
+      </section>
+
+      <!-- ==================== GALERÍA ==================== -->
+      <!-- Fase 2: grilla lazy + lightbox -->
+      <section class="section" id="galeria" aria-labelledby="galeria-titulo">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="galeria-titulo">Galería</h2>
+          </div>
+          <!-- TODO(fase-2): gallery__grid -->
+        </div>
+      </section>
+
+      <!-- ==================== SOBRE NOSOTROS ==================== -->
+      <!-- Fase 3 -->
+      <section class="section" id="nosotros" aria-labelledby="nosotros-titulo">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="nosotros-titulo">Sobre nosotros</h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CONTACTO ==================== -->
+      <!-- Fase 3 -->
+      <section class="section" id="contacto" aria-labelledby="contacto-titulo">
+        <div class="container">
+          <div class="section__head">
+            <h2 id="contacto-titulo">Contacto y ubicación</h2>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <!-- Fase 3 -->
+    <footer class="footer">
+      <div class="container footer__bottom">
+        <p>© 2026 Robellco SURL. MIPYME registrada en MEP.</p>
+      </div>
+    </footer>
+
+    <!-- ==================== WHATSAPP FLOTANTE ==================== -->
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/5354800850"
+      target="_blank"
+      rel="noopener"
+      data-whatsapp="flotante"
+      aria-label="Escríbenos por WhatsApp"
+    >
+      <svg class="whatsapp-float__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.79-.78.95-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.41.06-.63.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.09 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.52.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.47-.28Z"
+        />
+      </svg>
+      <span class="whatsapp-float__text">Escríbenos por WhatsApp</span>
+    </a>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
