@@ -391,7 +391,6 @@
 }
 
 .hero__figure {
-  position: relative;
   border: var(--border-width) solid var(--border-color);
   box-shadow: var(--shadow-rest);
   background-color: var(--color-surface);
@@ -403,26 +402,6 @@
   height: 100%;
   object-fit: cover;
   aspect-ratio: 4 / 3;
-}
-
-.hero__figure-caption {
-  position: absolute;
-  left: var(--space-3);
-  bottom: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  background-color: var(--color-bg);
-  border: var(--border-width-sm) solid var(--border-color);
-  font-size: var(--text-small);
-  font-weight: var(--weight-bold);
-  white-space: nowrap;
-}
-
-@media (min-width: 1024px) {
-  .hero__figure-caption {
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: normal;
-  }
 }
 
 /* Sin animación de entrada que oculte contenido: en una superficie Persuade sobre
