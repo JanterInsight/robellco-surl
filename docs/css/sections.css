@@ -334,7 +334,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  /* Galería: 4 columnas. */
+  /* Galería: 4 columnas fluidas. */
   .gallery__grid {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -353,6 +353,44 @@
   /* Mapa más alto en desktop. */
   .contact__map iframe {
     height: 340px;
+  }
+}
+
+/* ==========================================================================
+   ULTRA-WIDE — 1600px+
+   Contenedor más ancho y 5ta columna en galería para aprovechar espacio.
+   ========================================================================== */
+@media (min-width: 1600px) {
+  :root {
+    --container-max: 1440px;
+  }
+
+  /* Servicios: 4 columnas. */
+  .services__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Galería: 5 columnas. */
+  .gallery__grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  /* Footer: 5 columnas. */
+  .footer__grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+  }
+}
+
+/* ==========================================================================
+   4K / MUY ANCHO — 2000px+
+   ========================================================================== */
+@media (min-width: 2000px) {
+  :root {
+    --container-max: 1680px;
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(6, 1fr);
   }
 }
 
