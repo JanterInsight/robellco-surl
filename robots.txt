@@ -1,0 +1,8 @@
+# robots.txt para Robellco SURL
+# GitHub Pages (carpeta /docs en rama main)
+
+User-agent: *
+Allow: /
+
+# Sitemap (pendiente de definir URL canónica)
+# Sitemap: https://<usuario>.github.io/<repo>/sitemap.xml

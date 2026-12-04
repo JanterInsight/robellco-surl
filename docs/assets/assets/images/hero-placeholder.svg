@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Ilustración de productos de belleza capilar">
+  <rect width="1200" height="900" fill="#FAFAF9"/>
+  <g stroke="#1A1A1A" stroke-width="10" fill="none">
+    <rect x="90" y="90" width="1020" height="720"/>
+    <!-- Frasco de shampoo -->
+    <rect x="220" y="380" width="150" height="300" fill="#FF2D6F"/>
+    <rect x="265" y="320" width="60" height="70" fill="#FAFAF9"/>
+    <circle cx="295" cy="530" r="45" fill="#FAFAF9"/>
+    <!-- Frasco de tinte -->
+    <rect x="440" y="420" width="130" height="260" fill="#7C3AED"/>
+    <rect x="480" y="370" width="50" height="60" fill="#FAFAF9"/>
+    <path d="M505 520 v40 M485 540 h40" stroke="#FFFFFF" stroke-width="12"/>
+    <!-- Tubo de keratina -->
+    <rect x="640" y="440" width="110" height="240" fill="#FFB300"/>
+    <path d="M640 380 h110 v60 z" fill="#FAFAF9"/>
+    <!-- Lata de peroxido -->
+    <rect x="810" y="460" width="120" height="220" fill="#A8E600"/>
+    <ellipse cx="870" cy="460" rx="60" ry="24" fill="#FAFAF9"/>
+  </g>
+  <text x="600" y="830" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Productos de belleza y cuidado capilar</text>
+  <text x="600" y="880" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#1A1A1A" text-anchor="middle">PLACEHOLDER &#8212; TODO(alpha): foto real del negocio</text>
+</svg>

@@ -1,0 +1,687 @@
+/* ==========================================================================
+   components.css — piezas reutilizables del sistema neubrutalista
+   Cada pieza: borde 4px, sombra offset 8px, press que se hunde 4px.
+   Mobile-first: base = 360px.
+   ========================================================================== */
+
+/* ==========================================================================
+   BOTONES — la pieza física central del sistema
+   Estado en reposo: sombra 8px. Press: translate(4px,4px) + sombra 4px.
+   ========================================================================== */
+.btn {
+  --btn-bg: var(--color-primary);
+  --btn-fg: var(--on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-rest);
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-normal);
+  line-height: var(--leading-tight);
+  text-align: center;
+  transition: transform var(--motion-duration-press) var(--motion-ease-press),
+    box-shadow var(--motion-duration-press) var(--motion-ease-press),
+    background-color var(--motion-duration-hover) var(--motion-ease-standard);
+}
+
+/* Press: la pieza se hunde en su propia sombra. Se siente física. */
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: var(--shadow-press);
+}
+
+/* Hover: micro-levantamiento (solo donde hay puntero). */
+@media (hover: hover) {
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0 0 var(--shadow-color);
+  }
+}
+
+.btn__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* Variantes de color por sección. */
+.btn--whatsapp {
+  --btn-bg: var(--color-accent);
+  --btn-fg: var(--on-accent);
+}
+
+.btn--marigold {
+  --btn-bg: var(--color-marigold);
+  --btn-fg: var(--on-marigold);
+}
+
+.btn--violet {
+  --btn-bg: var(--color-violet);
+  --btn-fg: var(--on-violet);
+}
+
+.btn--ghost {
+  --btn-bg: var(--color-surface);
+  --btn-fg: var(--color-text);
+}
+
+/* --- Botón WhatsApp flotante (sticky, siempre visible) ------------------- */
+.whatsapp-float {
+  position: fixed;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-accent);
+  color: var(--on-accent);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-rest);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-small);
+  transition: transform var(--motion-duration-press) var(--motion-ease-press),
+    box-shadow var(--motion-duration-press) var(--motion-ease-press);
+}
+
+.whatsapp-float:active {
+  transform: translate(4px, 4px);
+  box-shadow: var(--shadow-press);
+}
+
+@media (hover: hover) {
+  .whatsapp-float:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0 0 var(--shadow-color);
+  }
+}
+
+.whatsapp-float__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* Pulse sutil: late, no parpadea. Se anula con reduced-motion. */
+@keyframes whatsapp-pulse {
+  0%,
+  100% {
+    box-shadow: var(--shadow-rest);
+  }
+  50% {
+    box-shadow: var(--shadow-rest), 0 0 0 6px rgba(37, 211, 102, 0.35);
+  }
+}
+
+.whatsapp-float {
+  animation: whatsapp-pulse 2.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   HEADER sticky
+   ========================================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background-color: var(--color-bg);
+  border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+}
+
+/* Etiqueta/kicker: se conserva sólo donde NO precede a un heading (el ban
+   del detector aplica al kicker sobre h2/h1, no a la sobrelínea como uso
+   aislado dentro de una card o del footer). */
+.overline,
+.kicker {
+  font-family: var(--font-body);
+  font-size: var(--text-overline);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  line-height: var(--leading-normal);
+}
+
+/* --- Logo / nombre del negocio ------------------------------------------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1);
+}
+
+.brand__mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-primary);
+  border: var(--border-width-sm) solid var(--border-color);
+  font-family: var(--font-display);
+  font-weight: var(--weight-black);
+  font-size: var(--text-h3);
+  color: var(--on-primary);
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: var(--weight-black);
+  font-size: var(--text-h3);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1;
+}
+
+.brand__tagline {
+  display: none; /* solo desktop */
+  font-size: var(--text-overline);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   NAV — mobile: hamburguesa. Desktop: horizontal.
+   ========================================================================== */
+.nav {
+  display: none; /* mobile: oculto, lo abre menu.js */
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-body);
+  border: var(--border-width-sm) solid transparent;
+}
+
+@media (hover: hover) {
+  .nav__link:hover {
+    border-color: var(--border-color);
+    background-color: var(--color-marigold);
+    color: var(--on-marigold);
+  }
+}
+
+.nav__link[aria-current="page"] {
+  background-color: var(--color-primary);
+  color: var(--on-primary);
+  border-color: var(--border-color);
+}
+
+/* --- Botón hamburguesa --------------------------------------------------- */
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: var(--space-2);
+  background-color: var(--color-surface);
+  border: var(--border-width-sm) solid var(--border-color);
+  box-shadow: var(--shadow-rest);
+  transition: transform var(--motion-duration-press) var(--motion-ease-press),
+    box-shadow var(--motion-duration-press) var(--motion-ease-press);
+}
+
+.menu-toggle:active {
+  transform: translate(3px, 3px);
+  box-shadow: 4px 4px 0 0 var(--shadow-color);
+}
+
+.menu-toggle__bar {
+  display: block;
+  height: 4px;
+  width: 100%;
+  background-color: var(--border-color);
+  transition: transform var(--motion-duration-press) var(--motion-ease-press),
+    opacity var(--motion-duration-press) var(--motion-ease-press);
+}
+
+/* Estado abierto: las barras forman una X. */
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* --- Panel del menú móvil ------------------------------------------------ */
+.menu-panel {
+  display: none; /* cerrado por defecto; menu.js alterna [hidden] */
+  border-top: var(--border-width) solid var(--border-color);
+  background-color: var(--color-surface);
+}
+
+.menu-panel[data-open="true"] {
+  display: block;
+}
+
+.menu-panel__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-panel__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: var(--space-3) var(--space-gutter);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  border-bottom: var(--border-width-sm) solid var(--border-color);
+}
+
+.menu-panel__link:last-child {
+  border-bottom: 0;
+}
+
+@media (hover: hover) {
+  .menu-panel__link:hover {
+    background-color: var(--color-marigold);
+    color: var(--on-marigold);
+  }
+}
+
+.menu-panel__cta {
+  padding: var(--space-4) var(--space-gutter);
+  background-color: var(--color-primary);
+}
+
+/* Header CTA: sólo donde hay sitio real. Entre 640 y 1023px el header
+   lleva nav + hamburguesa oculta y el CTA rompe el ancho (medido: 867px
+   dentro de 768px). El acceso a WhatsApp no se pierde: el panel del menú
+   móvil (<640px) y el botón flotante (siempre) lo cubren. */
+.header__cta {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .header__cta {
+    display: inline-flex;
+  }
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero {
+  background-color: var(--color-primary);
+  border-bottom: var(--border-width) solid var(--border-color);
+  color: var(--on-primary);
+}
+
+.hero__inner {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-7);
+}
+
+.hero__content {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.hero__title {
+  font-size: var(--text-hero);
+}
+
+.hero__lede {
+  font-size: 1.125rem; /* 18px: subheadline legible en móvil */
+  line-height: var(--leading-normal);
+  max-width: var(--measure);
+}
+
+.hero__actions {
+  display: grid;
+  gap: var(--space-3);
+  /* mobile: CTA a ancho completo */
+}
+
+/* Sin opacidad: alejar el contraste del texto sobre el rosa rompe AA. */
+.hero__note {
+  font-size: var(--text-small);
+  color: var(--on-primary);
+}
+
+.hero__figure {
+  position: relative;
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-rest);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.hero__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+.hero__figure-caption {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-bg);
+  border: var(--border-width-sm) solid var(--border-color);
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+}
+
+/* Sin animación de entrada que oculte contenido: en una superficie Persuade sobre
+   conexión variable, el CTA debe estar visible en el primer pintado.
+   El "stagger" del raise de darkroom se expresa sólo cuando el usuario baja
+   el scroll (Fase 2, galería), nunca ocultando el contenido del primer viewport. */
+
+@media (min-width: 640px) {
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   CARDS — pieza base de servicios, galería y diferenciadores
+   ========================================================================== */
+/* Rejilla de dos columnas: el icono queda LADO A LADO del título en la
+   fila 1 y el texto ocupa las dos columnas debajo. Así el tile cuadrado
+   apilado sobre el heading (plantilla universal de feature-card, la marca
+   el detector) nunca aparece. Sin cambios en el marcado. */
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  padding: var(--space-5);
+  background-color: var(--card-bg, var(--color-surface));
+  color: var(--card-fg, var(--color-text));
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-rest);
+  transition: transform var(--motion-duration-press) var(--motion-ease-press),
+    box-shadow var(--motion-duration-press) var(--motion-ease-press);
+}
+
+.card__icon {
+  grid-row: 1;
+  grid-column: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-bg);
+  border: var(--border-width-sm) solid var(--border-color);
+}
+
+.card__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.card__title {
+  grid-row: 1;
+  grid-column: 2;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-black);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+.card__text {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  font-size: var(--text-body);
+  line-height: var(--leading-normal);
+}
+
+/* Tarjeta con enlace interno: toda la tarjeta es accionable. */
+.card--action {
+  text-align: left;
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .card--action:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0 0 var(--shadow-color);
+  }
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  background-color: var(--color-violet);
+  color: var(--on-violet);
+  border-top: var(--border-width) solid var(--border-color);
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-7) var(--space-6);
+}
+
+.footer__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-black);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--space-3);
+}
+
+.footer__list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  border-bottom: var(--border-width-sm) solid transparent;
+}
+
+@media (hover: hover) {
+  .footer__link:hover {
+    border-bottom-color: var(--on-violet);
+  }
+}
+
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-top: var(--border-width-sm) solid var(--on-violet);
+  font-size: var(--text-small);
+}
+
+/* ==========================================================================
+   FORMULARIO
+   ========================================================================== */
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-small);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.field__req {
+  color: var(--color-primary);
+  font-weight: var(--weight-black);
+}
+
+.field__input,
+.field__textarea {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: var(--border-width-sm) solid var(--border-color);
+  box-shadow: var(--shadow-press);
+  font-size: var(--text-body);
+}
+
+.field__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Feedback inline (nunca alert). */
+.field__error {
+  display: none;
+  font-size: var(--text-small);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+}
+
+.field[data-invalid="true"] .field__error {
+  display: block;
+}
+
+.field[data-invalid="true"] .field__input,
+.field[data-invalid="true"] .field__textarea {
+  border-color: var(--color-primary);
+  box-shadow: 4px 4px 0 0 var(--color-primary);
+}
+
+.form__status {
+  display: none;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-sm) solid var(--border-color);
+  box-shadow: var(--shadow-press);
+  font-weight: var(--weight-bold);
+}
+
+.form__status[data-state="ok"] {
+  display: block;
+  background-color: var(--color-accent);
+  color: var(--on-accent);
+}
+
+.form__status[data-state="error"] {
+  display: block;
+  background-color: var(--color-primary);
+  color: var(--on-primary);
+}
+
+/* ==========================================================================
+   LIGHTBOX (galería)
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  padding: var(--space-4);
+  background-color: rgba(26, 26, 26, 0.85);
+}
+
+.lightbox[data-open="true"] {
+  display: grid;
+}
+
+/* El atributo hidden también oculta; JS lo retira al abrir. */
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__frame {
+  width: min(100%, 900px);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-rest);
+}
+
+.lightbox__image {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  border-bottom: var(--border-width-sm) solid var(--border-color);
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.lightbox__caption {
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
+}
+
+.lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lightbox__close,
+.lightbox__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  background-color: var(--color-accent);
+  color: var(--on-accent);
+  border: var(--border-width-sm) solid var(--border-color);
+  box-shadow: var(--shadow-press);
+}
+
+.lightbox__close:active,
+.lightbox__nav:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--shadow-color);
+}
