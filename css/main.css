@@ -1,0 +1,10 @@
+/* ==========================================================================
+   main.css — punto de entrada de estilos (orden de cascada explícito)
+   Orden: tokens → base → components → sections.
+   Los @import van primero por especificidad de CSS (antes de cualquier regla).
+   ========================================================================== */
+
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./components.css");
+@import url("./sections.css");
