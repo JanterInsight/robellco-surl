@@ -168,16 +168,6 @@
   border: 0;
 }
 
-.contact__map-fallback {
-  display: block;
-  padding: var(--space-3);
-  background-color: var(--color-marigold);
-  color: var(--on-marigold);
-  border-top: var(--border-width-sm) solid var(--border-color);
-  font-weight: var(--weight-bold);
-  text-align: center;
-}
-
 .contact__form {
   display: grid;
   gap: var(--space-4);
@@ -253,14 +243,7 @@
   font-size: var(--text-body);
 }
 
-.footer__text {
-  max-width: 34ch;
-  font-size: var(--text-small);
-  line-height: var(--leading-normal);
-}
-
-.footer__legal,
-.footer__coverage {
+.footer__legal {
   color: var(--on-violet);
   opacity: 1;
   font-size: var(--text-small);
@@ -331,11 +314,6 @@
     align-items: start;
   }
 
-  /* Footer: 2 columnas. */
-  .footer__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .footer__bottom {
     flex-direction: row;
     align-items: center;
@@ -362,25 +340,22 @@
     width: auto;
   }
 
-  /* Footer: 4 columnas, mejor balance visual. */
-  .footer__grid {
-    grid-template-columns: 2fr 1fr 1fr 1.5fr;
-    gap: var(--space-7);
-  }
-
-  /* Mapa más alto en desktop. */
-  .contact__map iframe {
-    height: 340px;
-  }
-
-  /* Centrar el mapa en pantallas anchas manteniendo su escala. */
+  /* Mapa en desktop: centrado y con ancho acotado para no deformar la escala
+     del embed en pantallas anchas. El marco (borde + sombra) pasa al propio
+     iframe, así el contenedor no deja fondo a la vista. */
   .contact__map {
     display: flex;
     justify-content: center;
+    background: none;
+    border: 0;
+    box-shadow: none;
   }
   .contact__map iframe {
-    max-width: 100%;
-    width: auto;
+    width: 100%;
+    max-width: 640px;
+    height: 340px;
+    border: var(--border-width) solid var(--border-color);
+    box-shadow: var(--shadow-rest);
   }
 }
 
@@ -403,11 +378,7 @@
     grid-template-columns: repeat(5, 1fr);
   }
 
-  /* Footer: 5 columnas. */
-  .footer__grid {
-    grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
   }
-}
 
 /* ==========================================================================
    4K / MUY ANCHO — 2000px+

@@ -236,7 +236,11 @@
   }
 }
 
-.nav__link[aria-current="page"] {
+/* aria-current="page" se mantiene por accesibilidad (indica la página
+   actual), pero SIN estilo propio: hoy el destacado lo lleva "Contacto". */
+
+/* Destacado visual: bloque de color con borde y sombra dura. */
+.nav__link--cta {
   background-color: var(--color-primary);
   color: var(--on-primary);
   border-color: var(--border-color);
@@ -510,45 +514,12 @@
   border-top: var(--border-width) solid var(--border-color);
 }
 
-.footer__grid {
-  display: grid;
-  gap: var(--space-6);
-  padding-block: var(--space-7) var(--space-6);
-}
-
-.footer__title {
-  font-family: var(--font-display);
-  font-size: var(--text-h3);
-  font-weight: var(--weight-black);
-  letter-spacing: var(--tracking-tight);
-  margin-bottom: var(--space-3);
-}
-
-.footer__list {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.footer__link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--touch-target);
-  border-bottom: var(--border-width-sm) solid transparent;
-}
-
-@media (hover: hover) {
-  .footer__link:hover {
-    border-bottom-color: var(--on-violet);
-  }
-}
-
+/* Footer minimalista: sólo la línea legal, sin grid ni enlaces. */
 .footer__bottom {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   padding-block: var(--space-4);
-  border-top: var(--border-width-sm) solid var(--on-violet);
   font-size: var(--text-small);
 }
 
