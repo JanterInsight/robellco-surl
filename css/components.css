@@ -321,12 +321,15 @@
   background-color: var(--color-primary);
 }
 
-/* Header CTA: solo desktop (el móvil lo tiene en el panel y el flotante). */
+/* Header CTA: sólo donde hay sitio real. Entre 640 y 1023px el header
+   lleva nav + hamburguesa oculta y el CTA rompe el ancho (medido: 867px
+   dentro de 768px). El acceso a WhatsApp no se pierde: el panel del menú
+   móvil (<640px) y el botón flotante (siempre) lo cubren. */
 .header__cta {
   display: none;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .header__cta {
     display: inline-flex;
   }
@@ -369,10 +372,10 @@
   /* mobile: CTA a ancho completo */
 }
 
+/* Sin opacidad: alejar el contraste del texto sobre el rosa rompe AA. */
 .hero__note {
   font-size: var(--text-small);
   color: var(--on-primary);
-  opacity: 0.85;
 }
 
 .hero__figure {
@@ -417,10 +420,15 @@
 /* ==========================================================================
    CARDS — pieza base de servicios, galería y diferenciadores
    ========================================================================== */
+/* Rejilla de dos columnas: el icono queda LADO A LADO del título en la
+   fila 1 y el texto ocupa las dos columnas debajo. Así el tile cuadrado
+   apilado sobre el heading (plantilla universal de feature-card, la marca
+   el detector) nunca aparece. Sin cambios en el marcado. */
 .card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
   padding: var(--space-5);
   background-color: var(--card-bg, var(--color-surface));
   color: var(--card-fg, var(--color-text));
@@ -431,21 +439,24 @@
 }
 
 .card__icon {
-  flex: none;
+  grid-row: 1;
+  grid-column: 1;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   background-color: var(--color-bg);
   border: var(--border-width-sm) solid var(--border-color);
 }
 
 .card__icon svg {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
 }
 
 .card__title {
+  grid-row: 1;
+  grid-column: 2;
   font-family: var(--font-display);
   font-size: var(--text-h3);
   font-weight: var(--weight-black);
@@ -454,6 +465,8 @@
 }
 
 .card__text {
+  grid-row: 2;
+  grid-column: 1 / -1;
   font-size: var(--text-body);
   line-height: var(--leading-normal);
 }
@@ -615,6 +628,11 @@
   display: grid;
 }
 
+/* El atributo hidden también oculta; JS lo retira al abrir. */
+.lightbox[hidden] {
+  display: none;
+}
+
 .lightbox__frame {
   width: min(100%, 900px);
   background-color: var(--color-surface);
@@ -641,6 +659,12 @@
 .lightbox__caption {
   font-size: var(--text-small);
   color: var(--color-text-muted);
+}
+
+.lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .lightbox__close,

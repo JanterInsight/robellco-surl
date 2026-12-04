@@ -18,6 +18,14 @@
 /* ==========================================================================
    SERVICIOS — móvil: 1 columna.
    ========================================================================== */
+/* Introducción breve bajo el h2: legible, sin pill ni comodín. */
+.section__lede {
+  font-size: 1.125rem;
+  line-height: var(--leading-normal);
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+}
+
 .services__grid {
   display: grid;
   gap: var(--space-5);
@@ -175,11 +183,8 @@
     display: none !important;
   }
 
-  /* Header CTA visible sin hamburguesa. */
-  .header__cta {
-    display: inline-flex;
-  }
-
+  /* El CTA del header se rige SOLO por components.css (>=1024px): duplicarlo
+     aquí ganaba la cascada y rompía el ancho medido a 768px. */
   .nav__link {
     min-height: var(--touch-target);
     padding: var(--space-2) var(--space-4);

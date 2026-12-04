@@ -156,7 +156,79 @@
           <div class="section__head">
             <h2 id="servicios-titulo">Nuestros productos</h2>
           </div>
-          <!-- TODO(fase-2): services__grid -->
+          <p class="section__lede">
+            Todo lo que necesitás para el cuidado de tu cabello, hecho por nosotros
+            y entregado en tu puerta en todo Holguín.
+          </p>
+          <ul class="services__grid">
+            <li class="card">`r`n              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 7h16v13H4z" />
+                  <path d="M8 7V4h8v3" />
+                  <path d="M12 11v5" />
+                </svg>
+              </span>
+              <h3 class="card__title">Tintes</h3>
+              <p class="card__text">
+                Color profesional para el cabello con resultado de salón.
+              </p>
+            </li>
+            <li class="card">`r`n              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 3h14l-2 16H7z" />
+                  <path d="M9 9c1.5 2 4.5 2 6 0" />
+                </svg>
+              </span>
+              <h3 class="card__title">Keratina</h3>
+              <p class="card__text">
+                Tratamiento de alisado y reparación profunda del cabello.
+              </p>
+            </li>
+            <li class="card">`r`n              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 3h6l1 5H8z" />
+                  <path d="M8 8c-2 2-2 6 0 8 1 2 3 3 4 3s3-1 4-3c2-2 2-6 0-8" />
+                </svg>
+              </span>
+              <h3 class="card__title">Shampoo</h3>
+              <p class="card__text">Limpieza diaria para todo tipo de cabello.</p>
+            </li>
+            <li class="card">`r`n              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="7" y="8" width="10" height="13" rx="2" />
+                  <path d="M12 8V4" />
+                  <path d="M9 13h6" />
+                </svg>
+              </span>
+              <h3 class="card__title">Desodorantes</h3>
+              <p class="card__text">
+                Preparados de cuidado personal de elaboración propia.
+              </p>
+            </li>
+            <li class="card">`r`n              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 4h10v17H7z" />
+                  <path d="M10 8h4" />
+                  <path d="M17 9l3 4-3 4" />
+                </svg>
+              </span>
+              <h3 class="card__title">Peróxido en crema</h3>
+              <p class="card__text">
+                Decoloración en crema para aclarados controlados.
+              </p>
+            </li>
+            <li class="card">`r`n              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c-4 0-7 3-7 7 0 4 3 7 7 7s7-3 7-7c0-4-3-7-7-7z" />
+                  <path d="M12 7v7M9 10c1-1 5-1 6 0" />
+                </svg>
+              </span>
+              <h3 class="card__title">Cuidado capilar general</h3>
+              <p class="card__text">
+                Todo lo relacionado con el cuidado y la salud del cabello.
+              </p>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -167,7 +239,173 @@
           <div class="section__head">
             <h2 id="galeria-titulo">Galería</h2>
           </div>
-          <!-- TODO(fase-2): gallery__grid -->
+          <!-- TODO(alpha): reemplazar por fotos reales del negocio -->
+          <ul class="gallery__grid">
+            <li>
+              <button
+                class="gallery__item"
+                type="button"
+                data-gallery-item
+                data-src="./assets/images/galeria-1.svg"
+                data-alt="Aplicación de tinte en cabello largo (imagen de ejemplo)"
+                data-titulo="Tinte aplicado"
+              >
+                <img
+                  src="./assets/images/galeria-1.svg"
+                  alt="Aplicación de tinte en cabello largo (imagen de ejemplo)"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+            <li>
+              <button
+                class="gallery__item"
+                type="button"
+                data-gallery-item
+                data-src="./assets/images/galeria-2.svg"
+                data-alt="Tratamiento de keratina en cabello (imagen de ejemplo)"
+                data-titulo="Keratina"
+              >
+                <img
+                  src="./assets/images/galeria-2.svg"
+                  alt="Tratamiento de keratina en cabello (imagen de ejemplo)"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+            <li>
+              <button
+                class="gallery__item"
+                type="button"
+                data-gallery-item
+                data-src="./assets/images/galeria-3.svg"
+                data-alt="Frasco de shampoo artesanal (imagen de ejemplo)"
+                data-titulo="Shampoo artesanal"
+              >
+                <img
+                  src="./assets/images/galeria-3.svg"
+                  alt="Frasco de shampoo artesanal (imagen de ejemplo)"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+            <li>
+              <button
+                class="gallery__item"
+                type="button"
+                data-gallery-item
+                data-src="./assets/images/galeria-4.svg"
+                data-alt="Peróxido en crema en envase (imagen de ejemplo)"
+                data-titulo="Peróxido en crema"
+              >
+                <img
+                  src="./assets/images/galeria-4.svg"
+                  alt="Peróxido en crema en envase (imagen de ejemplo)"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+            <li>
+              <button
+                class="gallery__item"
+                type="button"
+                data-gallery-item
+                data-src="./assets/images/galeria-5.svg"
+                data-alt="Desodorantes de elaboración propia (imagen de ejemplo)"
+                data-titulo="Desodorantes"
+              >
+                <img
+                  src="./assets/images/galeria-5.svg"
+                  alt="Desodorantes de elaboración propia (imagen de ejemplo)"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+            <li>
+              <button
+                class="gallery__item"
+                type="button"
+                data-gallery-item
+                data-src="./assets/images/galeria-6.svg"
+                data-alt="Rutina de cuidado capilar (imagen de ejemplo)"
+                data-titulo="Cuidado capilar"
+              >
+                <img
+                  src="./assets/images/galeria-6.svg"
+                  alt="Rutina de cuidado capilar (imagen de ejemplo)"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+          </ul>
+
+          <!-- Lightbox: se construye vacío y lo llena gallery.js -->
+          <div
+            class="lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Imagen ampliada"
+            hidden
+            data-open="false"
+          >
+            <div class="lightbox__frame">
+              <img class="lightbox__image" src="" alt="" />
+              <div class="lightbox__bar">
+                <p class="lightbox__caption"></p>
+                <div class="lightbox__controls">
+                  <button
+                    class="lightbox__nav"
+                    type="button"
+                    data-lightbox="prev"
+                    aria-label="Imagen anterior"
+                    hidden
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 5l-7 7 7 7" />
+                    </svg>
+                  </button>
+                  <button
+                    class="lightbox__nav"
+                    type="button"
+                    data-lightbox="next"
+                    aria-label="Imagen siguiente"
+                    hidden
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                  <button
+                    class="lightbox__close"
+                    type="button"
+                    aria-label="Cerrar imagen ampliada"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
