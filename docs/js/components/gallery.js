@@ -140,8 +140,13 @@ export function initGallery(root = document) {
         step(1);
         break;
       case "Tab": {
+        // Ciclo completo: botones de control + la imagen (tabindex="0"),
+        // así el usuario de teclado puede enfocar la imagen ampliada
+        // (WCAG 2.4.3 / 4.1.2). Los botones ocultos quedan fuera.
         const focusables = Array.from(
-          lightbox.querySelectorAll("button:not([disabled])"),
+          lightbox.querySelectorAll(
+            "button:not([disabled]), .lightbox__image",
+          ),
         ).filter((el) => !el.hidden && el.offsetParent !== null);
         if (focusables.length === 0) return;
         const first = focusables[0];

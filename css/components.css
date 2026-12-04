@@ -120,12 +120,19 @@
     box-shadow: var(--shadow-rest);
   }
   50% {
-    box-shadow: var(--shadow-rest), 0 0 0 6px rgba(37, 211, 102, 0.35);
+    box-shadow: var(--shadow-rest), var(--shadow-pulse-ring);
   }
 }
 
 .whatsapp-float {
   animation: whatsapp-pulse 2.4s ease-in-out infinite;
+}
+
+/* El pulso es decorativo: con movimiento reducido se apaga. */
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float {
+    animation: none;
+  }
 }
 
 /* ==========================================================================
@@ -191,7 +198,6 @@
 }
 
 .brand__tagline {
-  display: none; /* solo desktop */
   font-size: var(--text-overline);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
@@ -280,13 +286,15 @@
 }
 
 /* --- Panel del menú móvil ------------------------------------------------ */
+/* Mecanismo único de ocultación: el atributo [hidden] (como el lightbox).
+   El marcado trae [hidden] por defecto; menu.js lo retira al abrir. */
 .menu-panel {
   display: none; /* cerrado por defecto; menu.js alterna [hidden] */
   border-top: var(--border-width) solid var(--border-color);
   background-color: var(--color-surface);
 }
 
-.menu-panel[data-open="true"] {
+.menu-panel:not([hidden]) {
   display: block;
 }
 
@@ -402,6 +410,15 @@
   border: var(--border-width-sm) solid var(--border-color);
   font-size: var(--text-small);
   font-weight: var(--weight-bold);
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .hero__figure-caption {
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: normal;
+  }
 }
 
 /* Sin animación de entrada que oculte contenido: en una superficie Persuade sobre
@@ -621,7 +638,7 @@
   display: none;
   place-items: center;
   padding: var(--space-4);
-  background-color: rgba(26, 26, 26, 0.85);
+  background-color: var(--color-overlay);
 }
 
 .lightbox[data-open="true"] {

@@ -42,7 +42,10 @@ export function initMenu(root = document) {
       "aria-label",
       next ? "Cerrar menú de navegación" : "Abrir menú de navegación",
     );
-    panel.dataset.open = String(next);
+    // Mecanismo único de ocultación: atributo [hidden], igual que el
+    // lightbox (consistencia; el panel permanece fuera del árbol de
+    // accesibilidad y del orden de tabulación mientras está cerrado).
+    panel.hidden = !next;
   }
 
   function open() {

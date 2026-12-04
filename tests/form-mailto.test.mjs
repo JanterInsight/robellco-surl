@@ -13,6 +13,7 @@ import {
   validarMensaje,
   errorPara,
   construirMailto,
+  construirWhatsapp,
 } from "../js/components/form.js";
 
 let fallas = 0;
@@ -94,6 +95,32 @@ check(
   decodeURIComponent(href2.slice(href2.indexOf("body=") + 5)).indexOf(
     "Correo: beto@correo.cu",
   ) !== -1,
+);
+
+/* --- construcción del fallback WhatsApp: ------------------------------- */
+console.log("whatsapp:");
+const waHref = construirWhatsapp("5354800850", {
+  nombre: "Ana",
+  telefono: "+53 5 4800850",
+  email: "",
+  mensaje: "Quiero tinte rubio",
+});
+
+check("wa href empieza con https://wa.me/", waHref.indexOf("https://wa.me/") === 0);
+check("wa href lleva el número", waHref.indexOf("https://wa.me/5354800850?") === 0);
+
+const waText = decodeURIComponent(waHref.slice(waHref.indexOf("text=") + 5));
+check("wa text trae el nombre", waText.indexOf("Nombre: Ana") !== -1);
+check("wa text trae el teléfono", waText.indexOf("Teléfono: +53 5 4800850") !== -1);
+check("wa text trae el mensaje", waText.indexOf("Quiero tinte rubio") !== -1);
+check("wa text no contiene saltos sin codificar", waHref.slice(waHref.indexOf("body=")).indexOf("\n") === -1);
+
+// El número se normaliza aunque venga con símbolos no dígitos.
+check(
+  "wa normaliza el número",
+  construirWhatsapp("+53 5 4800850", { nombre: "x", mensaje: "hola" }).indexOf(
+    "https://wa.me/5354800850?",
+  ) === 0,
 );
 
 console.log("");

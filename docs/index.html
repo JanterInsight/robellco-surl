@@ -24,10 +24,14 @@
       property="og:image"
       content="./assets/images/hero-placeholder.svg"
     />
-    <meta property="og:url" content="PENDIENTE_URL_CANONICA" />
+    <!-- TODO(alpha): og:image definitiva (foto real de productos, 1200x630)
+         y og:url con la URL canónica real tras el deploy. -->
     <meta property="og:locale" content="es_CU" />
 
     <!-- JSON-LD LocalBusiness -->
+    <!-- TODO(alpha): añadir "url" (URL canónica), "priceRange" y
+         "openingHoursSpecification" al JSON-LD cuando se confirmen
+         los datos reales (PENDIENTES-ALPHA.md). -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -35,25 +39,10 @@
       "name": "Robellco SURL",
       "description": "Producción y distribución de productos de belleza y cuidado capilar. MIPYME registrada en MEP. Entrega a domicilio en todo el municipio de Holguín.",
       "telephone": "+53 5 4800850",
-      "url": "PENDIENTE_URL_CANONICA",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Holguín",
         "addressCountry": "CU"
-      },
-      "priceRange": "PENDIENTE",
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday"
-        ],
-        "opens": "PENDIENTE",
-        "closes": "PENDIENTE"
       }
     }
     </script>
@@ -89,21 +78,6 @@
           </ul>
         </nav>
 
-        <a
-          class="btn header__cta"
-          href="https://wa.me/5354800850"
-          target="_blank"
-          rel="noopener"
-          data-whatsapp="header"
-        >
-          <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.79-.78.95-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.41.06-.63.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.09 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.52.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.47-.28Z"
-            />
-          </svg>
-          Escríbenos
-        </a>
-
         <button
           class="menu-toggle"
           type="button"
@@ -117,8 +91,9 @@
         </button>
       </div>
 
-      <!-- Panel del menú móvil: visible sólo < 640px -->
-      <div class="menu-panel" id="menu-movil" data-open="false">
+      <!-- Panel del menú móvil: visible sólo < 640px. Oculto por defecto con
+           [hidden]; menu.js lo retira al abrir. -->
+      <div class="menu-panel" id="menu-movil" hidden>
         <nav aria-label="Navegación móvil">
           <ul class="menu-panel__list">
             <li><a class="menu-panel__link" href="#inicio">Inicio</a></li>
@@ -128,23 +103,6 @@
             <li><a class="menu-panel__link" href="#contacto">Contacto</a></li>
           </ul>
         </nav>
-        <div class="menu-panel__cta">
-          <a
-            class="btn"
-            href="https://wa.me/5354800850"
-            target="_blank"
-            rel="noopener"
-            style="width: 100%"
-            data-whatsapp="menu-movil"
-          >
-            <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.79-.78.95-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.41.06-.63.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.09 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.52.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.47-.28Z"
-              />
-            </svg>
-            Escríbenos por WhatsApp
-          </a>
-        </div>
       </div>
     </header>
 
@@ -414,6 +372,11 @@
             </li>
           </ul>
 
+          <p class="gallery__note">
+            Estamos preparando las fotos reales de nuestros productos: esta
+            galería muestra imágenes de ejemplo.
+          </p>
+
           <!-- Lightbox: se construye vacío y lo llena gallery.js -->
           <div
             class="lightbox"
@@ -424,9 +387,18 @@
             data-open="false"
           >
             <div class="lightbox__frame">
-              <img class="lightbox__image" src="" alt="" />
+              <!-- tabindex=0: la imagen ampliada entra en el ciclo de Tab del
+                   modal (WCAG 2.4.3/4.1.2). aria-describedby la asocia a su
+                   pie de foto. -->
+              <img
+                class="lightbox__image"
+                src=""
+                alt=""
+                tabindex="0"
+                aria-describedby="lightbox-caption"
+              />
               <div class="lightbox__bar">
-                <p class="lightbox__caption"></p>
+                <p class="lightbox__caption" id="lightbox-caption"></p>
                 <div class="lightbox__controls">
                   <button
                     class="lightbox__nav"
@@ -562,19 +534,19 @@
               </p>
             </div>
 
-            <!-- Formulario (sin backend: arma un correo) -->
+            <!-- Formulario (sin backend). Con el correo real confirmado se
+                 añade action="mailto:<correo>" y form.js lo usa; sin él, el
+                 pedido se envía por WhatsApp (canal real y confirmado). -->
             <form
               class="contact__form"
               data-contact-form
-              action="mailto:robellcosurl@example.com"
-              method="post"
-              enctype="text/plain"
+              data-whatsapp-numero="5354800850"
               novalidate
             >
-              <h3>Pedí por correo</h3>
+              <h3>Pedí por mensaje</h3>
               <p class="form__intro">
-                Preferimos WhatsApp, pero si te resulta mejor dejános tu pedido
-                acá y te respondemos.
+                Preferimos WhatsApp: dejános tu pedido acá y abrimos el chat con
+                el mensaje ya escrito. También podés escribirnos directamente.
               </p>
 
               <div class="field">
@@ -590,7 +562,7 @@
                   autocomplete="name"
                   aria-describedby="error-nombre"
                 />
-                <p class="field__error" id="error-nombre">Escribí tu nombre.</p>
+                <p class="field__error" id="error-nombre" role="alert">Escribí tu nombre.</p>
               </div>
 
               <div class="field">
@@ -607,7 +579,7 @@
                   autocomplete="tel"
                   aria-describedby="error-telefono"
                 />
-                <p class="field__error" id="error-telefono">
+                <p class="field__error" id="error-telefono" role="alert">
                   Escribí un teléfono para poder responderte.
                 </p>
               </div>
@@ -624,7 +596,7 @@
                   autocomplete="email"
                   aria-describedby="error-email"
                 />
-                <p class="field__error" id="error-email">
+                <p class="field__error" id="error-email" role="alert">
                   Revisá el correo: falta la @ o el dominio.
                 </p>
               </div>
@@ -640,7 +612,7 @@
                   required
                   aria-describedby="error-mensaje"
                 ></textarea>
-                <p class="field__error" id="error-mensaje">
+                <p class="field__error" id="error-mensaje" role="alert">
                   Contanos qué producto necesitás.
                 </p>
               </div>
@@ -654,9 +626,9 @@
                 aria-live="polite"
               ></p>
 
-              <!-- TODO(alpha): email real del negocio. Hoy el destino es un
-                   marcador de posicion; al levantar el correo verdadero sólo
-                   cambia data/negocio.json y form.js lo lee de ahí. -->
+              <!-- TODO(alpha): email real del negocio. Cuando se confirme, se
+                   añade action="mailto:<correo>" acá y form.js prioriza el
+                   correo sobre el fallback por WhatsApp. -->
             </form>
           </div>
 
@@ -681,9 +653,8 @@
                 >Si el mapa no carga, ábrelo en Google Maps</a
               >
             </div>
-            <p class="contact__hours">
-              <strong>Horario:</strong> pendiente de confirmar con el cliente.
-            </p>
+            <!-- TODO(alpha): bloque de horario — se añade cuando el cliente
+                 confirme los horarios de atención y entrega. -->
           </div>
         </div>
       </section>
@@ -727,22 +698,22 @@
                 >
               </li>
               <li><p>Holguín, Cuba</p></li>
-              <li>
-                <!-- TODO(alpha): redes sociales reales del negocio -->
-                <span class="footer__pending">Redes: pendiente de confirmar</span>
-              </li>
+              <!-- TODO(alpha): redes sociales reales del negocio (Facebook /
+                 Instagram / Telegram) — se añaden aquí cuando se confirmen. -->
             </ul>
           </div>
 
           <div>
-            <p class="footer__title">Horario</p>
-            <p class="footer__pending">Pendiente de confirmar con el cliente.</p>
+            <p class="footer__title">Cobertura</p>
+            <p class="footer__coverage">
+              Holguín, Cuba — entrega a domicilio en todo el municipio.
+            </p>
           </div>
         </div>
 
         <div class="footer__bottom">
           <p>© 2026 Robellco SURL. Todos los derechos reservados.</p>
-          <p class="footer__legal">Sitio de demostración.</p>
+          <p class="footer__legal">Página web creada por Janlier Rojas Santana</p>
         </div>
       </div>
     </footer>

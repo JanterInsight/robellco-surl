@@ -9,9 +9,9 @@
 - [ ] **Fotos reales del negocio** — reemplazar todos los placeholders SVG en `assets/images/` (hero + 6 galería) por fotos reales de productos, local y trabajos.
   - `assets/images/hero-placeholder.svg` → foto real de productos Robellco.
   - `assets/images/galeria-1.svg` … `galeria-6.svg` → fotos reales de tintes, keratina, shampoo, peróxido, desodorantes, cuidado capilar.
-- [ ] **Email real del negocio** — actualizar `action="mailto:robellcosurl@example.com"` en `index.html` y `data/negocio.json` cuando se confirme.
-- [ ] **Horario real** — reemplazar "Pendiente de confirmar con el cliente" en `index.html` (sección contacto, footer, JSON-LD) por horario real.
-- [ ] **Redes sociales reales** — añadir Facebook/Instagram/Telegram en `index.html` (footer, JSON-LD) y `data/negocio.json` cuando se confirmen.
+- [ ] **Email real del negocio** — cuando se confirme, añadir `action="mailto:<correo>"` al `<form data-contact-form>` de `index.html` y completar `data/negocio.json`. Hasta entonces el formulario envía por WhatsApp (`data-whatsapp-numero`), canal real y confirmado.
+- [ ] **Horario real** — los bloques "pendiente de confirmar" se retiraron de la UI (sección contacto y footer muestran solo datos reales); al confirmar el horario se añade el bloque (hay `TODO(alpha)` en `index.html`) y `openingHoursSpecification` al JSON-LD.
+- [ ] **Redes sociales reales** — el bloque del footer se retiró de la UI (hay `TODO(alpha)` en `index.html`); al confirmar las redes se añaden enlaces reales en el footer y en `data/negocio.json`.
 - [ ] **Precios reales** — si el cliente quiere mostrar precios, añadirlos a `data/negocio.json` y tarjetas de servicios.
 - [ ] **Testimonios reales** — si hay reseñas verificadas, añadir sección y JSON-LD `Review`.
 
@@ -19,7 +19,7 @@
 
 ## SEO y metadatos
 
-- [ ] **URL canónica** — sustituir `PENDIENTE_URL_CANONICA` en `index.html` (Open Graph `og:url`, JSON-LD `url`) por la URL pública real tras el deploy.
+- [ ] **URL canónica** — los metadatos con placeholder se retiraron de `index.html` (`og:url`, JSON-LD `url`); tras el deploy se añade la URL pública real en Open Graph y JSON-LD (hay `TODO(alpha)` en `index.html`).
 - [ ] **Sitemap.xml** — generar y subir a `docs/sitemap.xml`; añadir a `robots.txt`.
 - [ ] **Google Search Console** — registrar propiedad, enviar sitemap.
 - [ ] **Google Analytics / Matomo** — añadir snippet en `<head>` (hoy comentado como `<!-- TODO(alpha): Google Analytics -->`).

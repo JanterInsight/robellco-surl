@@ -214,18 +214,14 @@ strong {
 }
 
 /* --- Accesibilidad: movimiento reducido --------------------------------- */
+/* Selectivo, no global: se anula SÓLO la animación decorativa (pulso de
+   WhatsApp, zoom de la galería en hover). El press de 100ms de botones y
+   piezas es feedback esencial de interacción y se conserva (WCAG 2.3.3
+   exceptúa la animación de interacción). Los overrides decorativos viven
+   junto a cada pieza (components.css / sections.css). */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
 

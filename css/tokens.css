@@ -9,6 +9,7 @@
   /* --- Colores base ------------------------------------------------------ */
   --color-bg: #fafaf9;          /* off-white cálido — fondo general       */
   --color-ink: #1a1a1a;         /* near-black — tinta, bordes, sombras    */
+  --color-ink-rgb: 26, 26, 26;  /* canales de --color-ink para rgba()     */
   --color-surface: #ffffff;     /* superficie clara intermedia            */
   --color-text: #1a1a1a;        /* texto alto contraste                   */
   --color-text-muted: #52514d;  /* texto secundario (AA sobre bg)         */
@@ -17,6 +18,7 @@
   --color-primary: #ff2d6f;     /* rosa vivo — hero + CTA principal       */
   --color-secondary: #b8b4ac;   /* gris neutro secundario                 */
   --color-accent: #25d366;      /* verde WhatsApp — contacto + float      */
+  --color-accent-rgb: 37, 211, 102; /* canales de --color-accent p/ rgba()  */
   --color-marigold: #ffb300;    /* naranja ámbar — servicios / catálogo   */
   --color-lime: #a8e600;        /* lima — galería / trabajos              */
   --color-violet: #7c3aed;      /* violeta — footer / cierre marca        */
@@ -45,6 +47,10 @@
     var(--shadow-spread) var(--shadow-color);
   --shadow-press: 4px 4px 0 0 var(--shadow-color); /* hundido en press      */
   --shadow-none: 0 0 0 0 transparent;
+  --shadow-pulse-ring: 0 0 0 6px rgba(var(--color-accent-rgb), 0.35); /* anillo del pulso */
+
+  /* --- Overlay de modales (lightbox) -------------------------------------- */
+  --color-overlay: rgba(var(--color-ink-rgb), 0.85);
 
   /* --- Radios: esquinas vivas (0) ---------------------------------------- */
   --radius: 0;

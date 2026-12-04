@@ -4,11 +4,13 @@
    - Validación en cliente con JS nativo (checkValidity() / regex)
    - Mensaje de éxito/error amigable
    - NUNCA alert(): feedback inline
-   - Envío por mailto: (sin backend)
+   - Sin backend: si el formulario trae action="mailto:<correo>", el pedido
+     arma un correo; si no (correo aún sin confirmar), cae a WhatsApp, que
+     es el canal real y confirmado del negocio.
 
-   Las reglas de validación y la construcción del correo viven como funciones
-   puras exportadas: así la prueba (tests/form-mailto.test.mjs) verifica la
-   regla REAL, no una copia que se desincroniza.
+   Las reglas de validación y la construcción de los enlaces viven como
+   funciones puras exportadas: así la prueba (tests/form-mailto.test.mjs)
+   verifica la regla REAL, no una copia que se desincroniza.
    ========================================================================== */
 
 /** Teléfono: 7+ caracteres de dígitos y separadores habituales.
@@ -106,7 +108,36 @@ export function construirMailto(destino, datos) {
 }
 
 /**
- * Inicializa el formulario: validación inline y envío por mailto:.
+ * Arma el href de WhatsApp con el pedido prellenado (fallback sin correo).
+ *
+ * @param {string} numero Número en formato internacional sin "+" (ej. "5354800850").
+ * @param {{nombre?: string, telefono?: string, email?: string, mensaje?: string}} datos
+ * @returns {string} href completo de wa.me, listo para abrir.
+ */
+export function construirWhatsapp(numero, datos) {
+  const get = (clave) => (datos && datos[clave]) || "";
+  const cuerpo = [
+    "Pedido desde la web de Robellco SURL",
+    "",
+    "Nombre: " + (get("nombre") || "-"),
+    "Teléfono: " + (get("telefono") || "-"),
+    "Correo: " + (get("email") || "-"),
+    "",
+    "Mensaje:",
+    get("mensaje") || "-",
+  ].join("\n");
+
+  return (
+    "https://wa.me/" +
+    String(numero).replace(/\D/g, "") +
+    "?text=" +
+    encodeURIComponent(cuerpo)
+  );
+}
+
+/**
+ * Inicializa el formulario: validación inline y envío por correo (si hay
+ * destino) o por WhatsApp (fallback con el canal confirmado del negocio).
  *
  * @param {ParentNode} root
  * @returns {{ reset: () => void }}
@@ -130,8 +161,14 @@ export function initForm(root = document) {
     ),
   );
 
-  /** Destino del correo (mailto:) sin el prefijo. */
+  /** Destino del correo (mailto:) sin el prefijo. Vacío = sin configurar. */
   const destino = (form.getAttribute("action") || "").replace(/^mailto:/, "");
+
+  /** Número de WhatsApp de respaldo (canal confirmado del negocio). */
+  const waNumero = (form.getAttribute("data-whatsapp-numero") || "").replace(
+    /\D/g,
+    "",
+  );
 
   /** Contenedor .field del input, para marcar el error visual. */
   const fieldOf = (input) => /** @type {HTMLElement|null} */ (
@@ -152,6 +189,12 @@ export function initForm(root = document) {
     const message = errorPara(tipoDe(input), input.value);
     if (field) {
       field.dataset.invalid = String(message !== "");
+      // Escribir el texto (aunque sea el mismo) dispara el role="alert"
+      // del mensaje: el lector de pantalla lo anuncia al aparecer.
+      const error = field.querySelector(".field__error");
+      if (error) {
+        error.textContent = message;
+      }
     }
     input.setAttribute("aria-invalid", String(message !== ""));
     return message === "";
@@ -188,32 +231,39 @@ export function initForm(root = document) {
       return;
     }
 
-    // 2. Sin destino configurado: informar, no romper en silencio.
-    if (!destino) {
-      if (status) {
-        status.dataset.state = "error";
-        status.textContent =
-          "El envío por correo no está configurado todavía. Usá WhatsApp, por favor.";
-      }
-      return;
-    }
-
-    // 3. Armar el mailto: (subject + body) y abrir el cliente de correo.
+    // 2. Destino: correo real si el formulario trae action="mailto:"; si no
+    //    (correo aún sin confirmar), WhatsApp — canal real y confirmado.
+    //    Si tampoco hay número: informar, no romper en silencio.
     const data = new FormData(form);
-    const href = construirMailto(destino, {
+    const pedido = {
       nombre: String(data.get("nombre") || ""),
       telefono: String(data.get("telefono") || ""),
       email: String(data.get("email") || ""),
       mensaje: String(data.get("mensaje") || ""),
-    });
+    };
+
+    let href = "";
+    if (destino) {
+      href = construirMailto(destino, pedido);
+    } else if (waNumero) {
+      href = construirWhatsapp(waNumero, pedido);
+    } else {
+      if (status) {
+        status.dataset.state = "error";
+        status.textContent =
+          "El envío no está configurado todavía. Usá WhatsApp, por favor.";
+      }
+      return;
+    }
 
     if (status) {
       status.dataset.state = "ok";
-      status.textContent =
-        "Listo. Abrimos tu aplicación de correo con el mensaje preparado: solo tenés que tocar Enviar. Si no abre, escribinos por WhatsApp.";
+      status.textContent = destino
+        ? "Listo. Abrimos tu aplicación de correo con el mensaje preparado: solo tenés que tocar Enviar. Si no abre, escribinos por WhatsApp."
+        : "Listo. Abrimos WhatsApp con tu pedido ya escrito: solo tenés que tocar Enviar.";
     }
 
-    // 4. Desactivar el botón un instante para no enviar dos veces.
+    // 3. Desactivar el botón un instante para no enviar dos veces.
     if (submit) {
       submit.disabled = true;
       window.setTimeout(() => {
@@ -221,8 +271,13 @@ export function initForm(root = document) {
       }, 4000);
     }
 
-    // 5. Abrir el cliente de correo.
-    window.location.href = href;
+    // 4. Abrir el destino: el correo en la misma pestaña (como antes);
+    //    WhatsApp en pestaña nueva, igual que los enlaces wa.me del sitio.
+    if (destino) {
+      window.location.href = href;
+    } else {
+      window.open(href, "_blank", "noopener");
+    }
   });
 
   return {

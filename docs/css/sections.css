@@ -11,8 +11,16 @@
   grid-template-columns: 1fr;
 }
 
+/* Móvil: la figura del hero se muestra reducida bajo el copy y el CTA
+   (no se oculta contenido: la imagen es prueba visual del producto). */
 .hero__image-wrap {
-  display: none; /* móvil: la figura del hero se omite para priorizar el copy y el CTA */
+  justify-self: center;
+  width: 100%;
+  max-width: 340px;
+}
+
+.hero__image-wrap .hero__figure img {
+  max-height: 220px;
 }
 
 /* ==========================================================================
@@ -67,6 +75,20 @@
   .gallery__item:hover img {
     transform: scale(1.04);
   }
+}
+
+/* El zoom de hover es decorativo: con movimiento reducido se apaga. */
+@media (prefers-reduced-motion: reduce) {
+  .gallery__item:hover img {
+    transform: none;
+  }
+}
+
+/* Nota de honestidad bajo la retícula: las fotos reales están en preparación. */
+.gallery__note {
+  margin-top: var(--space-4);
+  font-size: var(--text-small);
+  color: var(--color-text-muted);
 }
 
 .gallery__item:active {
@@ -231,10 +253,6 @@
   font-size: var(--text-body);
 }
 
-.contact__hours {
-  font-size: var(--text-small);
-}
-
 .footer__text {
   max-width: 34ch;
   font-size: var(--text-small);
@@ -242,7 +260,7 @@
 }
 
 .footer__legal,
-.footer__pending {
+.footer__coverage {
   color: var(--on-violet);
   opacity: 1;
   font-size: var(--text-small);
@@ -353,6 +371,16 @@
   /* Mapa más alto en desktop. */
   .contact__map iframe {
     height: 340px;
+  }
+
+  /* Centrar el mapa en pantallas anchas manteniendo su escala. */
+  .contact__map {
+    display: flex;
+    justify-content: center;
+  }
+  .contact__map iframe {
+    max-width: 100%;
+    width: auto;
   }
 }
 
